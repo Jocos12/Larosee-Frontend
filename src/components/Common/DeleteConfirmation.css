@@ -1,0 +1,73 @@
+/* Delete Confirmation Styles */
+.delete-modal {
+  background: var(--white);
+  border-radius: var(--border-radius);
+  width: 100%;
+  max-width: 400px;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+  animation: slideIn 0.2s ease;
+}
+
+body.dark-theme .delete-modal {
+  background: #1e1e1e;
+  color: #e0e0e0;
+}
+
+.delete-header {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1.5rem;
+  border-bottom: 1px solid var(--light-gray);
+}
+
+body.dark-theme .delete-header {
+  border-color: #404040;
+}
+
+.warning-icon {
+  color: var(--warning);
+  font-size: 2rem;
+}
+
+.delete-header h3 {
+  margin: 0;
+  font-size: 1.25rem;
+  color: var(--dark-gray);
+}
+
+body.dark-theme .delete-header h3 {
+  color: #e0e0e0;
+}
+
+.delete-content {
+  padding: 1.5rem;
+}
+
+.delete-content p {
+  margin: 0;
+  color: var(--gray);
+  line-height: 1.5;
+}
+
+.delete-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 1rem;
+  padding: 1.5rem;
+  border-top: 1px solid var(--light-gray);
+}
+
+body.dark-theme .delete-actions {
+  border-color: #404040;
+}
+
+.btn-danger {
+  background: var(--error);
+  color: white;
+  border: none;
+}
+
+.btn-danger:hover {
+  background: #d32f2f;
+}
