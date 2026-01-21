@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useCallback } from 'react';
-import ManagerLayout from './ManagerLayout';
+import ManagerLayout from './ManagerLayout'; // Import du ManagerLayout existant
 import {
   Users, ShoppingCart, TrendingUp, Package, DollarSign,
   UserCheck, ShoppingBag, CreditCard, Activity, Eye,
@@ -585,7 +585,6 @@ const ManagerDashboardContent = () => {
       {/* Dashboard Header */}
       <div className="dashboard-header">
         <div className="header-left">
-          <h1>Analytics Dashboard</h1>
           <p>Monitor users and shopping carts activity</p>
         </div>
         <div className="header-actions">
@@ -735,25 +734,16 @@ const ManagerDashboardContent = () => {
         .dashboard-header {
           display: flex;
           justify-content: space-between;
-          align-items: flex-start;
+          align-items: center;
           margin-bottom: 2rem;
           animation: fadeIn 0.6s ease;
-        }
-
-        .header-left h1 {
-          font-size: 2.5rem;
-          font-weight: 800;
-          background: linear-gradient(135deg, #00A8E8 0%, #003459 100%);
-          -webkit-background-clip: text;
-          -webkit-text-fill-color: transparent;
-          background-clip: text;
-          margin-bottom: 0.5rem;
         }
 
         .header-left p {
           color: #007EA7;
           font-size: 1.125rem;
           opacity: 0.9;
+          margin: 0;
         }
 
         .header-actions {

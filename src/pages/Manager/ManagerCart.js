@@ -370,7 +370,7 @@
             yAxisId="left"
             type="monotone" 
             dataKey="cartsCreated" 
-            name="Paniers créés"
+            name="Carts Created"
             stroke="#00A8E8" 
             fill="url(#colorCarts)" 
             strokeWidth={2}
@@ -378,7 +378,7 @@
             <Bar 
             yAxisId="right"
             dataKey="totalValue" 
-            name="Valeur totale (XAF)"
+            name="Total Value (FCFA)"
             fill="#F59E0B"
             barSize={20}
             />
@@ -386,7 +386,7 @@
             yAxisId="left"
             type="monotone" 
             dataKey="avgItems" 
-            name="Moyenne d'articles"
+            name="Average Items"
             stroke="#10B981" 
             strokeWidth={2}
             dot={{ r: 4 }}
@@ -407,7 +407,7 @@
         return (
         <div className="chart-empty">
             <PieChart size={48} color="#94a3b8" />
-            <p>Aucune donnée de distribution disponible</p>
+            <p>No distribution data available</p>
         </div>
         );
     }
@@ -443,7 +443,7 @@
             ))}
             </Pie>
             <Tooltip 
-            formatter={(value) => [`${value} paniers`, 'Quantité']}
+            formatter={(value) => [`${value} carts`, 'Quantity']}
             contentStyle={{ 
                 backgroundColor: 'rgba(0, 52, 89, 0.95)',
                 borderColor: '#00A8E8',
@@ -461,7 +461,7 @@
         return (
         <div className="chart-empty">
             <Users size={48} color="#94a3b8" />
-            <p>Aucune donnée utilisateur disponible</p>
+            <p>No user data available</p>
         </div>
         );
     }
@@ -476,7 +476,7 @@
                 <div className="user-stats">
                 <span className="stat">
                     <ShoppingCart size={12} />
-                    {user.cartCount} paniers
+                    {user.cartCount} carts
                 </span>
                 <span className="stat">
                     <DollarSign size={12} />
@@ -485,7 +485,7 @@
                 </div>
             </div>
             <div className="user-avg">
-                <div className="avg-label">Moyenne</div>
+                <div className="avg-label">Average</div>
                 <div className="avg-value">{formatCurrency(user.avgValue)}</div>
             </div>
             </div>
@@ -544,7 +544,7 @@
         setLoading(true);
         setAnalyticsLoading(true);
         
-        console.log('🔄 Chargement des données...');
+        console.log('🔄 Loading data...');
         
         // Fetch all data in parallel
         const [cartsData, usersData, analyticsData] = await Promise.allSettled([
@@ -565,33 +565,33 @@
             const user = usersArray.find(u => u.id === cart.userId);
             return {
                 ...cart,
-                userName: user ? `${user.firstName} ${user.lastName}` : 'Utilisateur inconnu',
+                userName: user ? `${user.firstName} ${user.lastName}` : 'Unknown User',
                 userEmail: user?.email || ''
             };
             });
             
             setCarts(cartsWithUserInfo);
             setFilteredCarts(cartsWithUserInfo);
-            console.log('✅ Paniers chargés:', cartsWithUserInfo.length);
+            console.log('✅ Carts loaded:', cartsWithUserInfo.length);
         }
 
         // Process users
         if (usersData.status === 'fulfilled') {
             const usersArray = Array.isArray(usersData.value) ? usersData.value : [];
             setUsers(usersArray);
-            console.log('✅ Utilisateurs chargés:', usersArray.length);
+            console.log('✅ Users loaded:', usersArray.length);
         }
 
         // Process analytics
         if (analyticsData.status === 'fulfilled') {
             setAnalytics(analyticsData.value);
-            console.log('✅ Analytics chargés:', analyticsData.value ? 'oui' : 'non');
+            console.log('✅ Analytics loaded:', analyticsData.value ? 'yes' : 'no');
         }
 
         } catch (error) {
-        console.error('❌ Erreur lors du chargement:', error);
+        console.error('❌ Error loading data:', error);
         if (error.message.includes('Authentication')) {
-            alert('Session expirée. Veuillez vous reconnecter.');
+            alert('Session expired. Please login again.');
         }
         } finally {
         setLoading(false);
@@ -605,7 +605,7 @@
         const response = await apiService.getAllProducts();
         setProducts(Array.isArray(response) ? response : []);
         } catch (error) {
-        console.error('Erreur lors du chargement des produits:', error);
+        console.error('Error loading products:', error);
         }
     };
 
@@ -671,11 +671,11 @@
         const errors = {};
         
         if (!addItemForm.productId) {
-        errors.productId = 'Veuillez sélectionner un produit';
+        errors.productId = 'Please select a product';
         }
         
         if (!addItemForm.quantity || addItemForm.quantity < 1) {
-        errors.quantity = 'La quantité doit être au moins 1';
+        errors.quantity = 'Quantity must be at least 1';
         }
         
         setValidationErrors(prev => ({ ...prev, addItem: errors }));
@@ -686,7 +686,7 @@
         const errors = {};
         
         if (!createCartForm.userId) {
-        errors.userId = 'Veuillez sélectionner un utilisateur';
+        errors.userId = 'Please select a user';
         }
         
         setValidationErrors(prev => ({ ...prev, createCart: errors }));
@@ -706,13 +706,13 @@
         try {
         const response = await apiService.createCart(parseInt(createCartForm.userId));
         if (response) {
-            alert('Panier créé avec succès !');
+            alert('Cart created successfully!');
             setShowCreateCartModal(false);
             fetchAllData();
         }
         } catch (error) {
-        console.error('Erreur lors de la création du panier:', error);
-        alert('Échec de la création du panier: ' + error.message);
+        console.error('Error creating cart:', error);
+        alert('Failed to create cart: ' + error.message);
         }
     };
 
@@ -722,8 +722,8 @@
         setSelectedCart(response);
         setShowDetailsModal(true);
         } catch (error) {
-        console.error('Erreur lors du chargement des détails:', error);
-        alert('Échec du chargement des détails: ' + error.message);
+        console.error('Error loading details:', error);
+        alert('Failed to load details: ' + error.message);
         }
     };
 
@@ -741,13 +741,13 @@
         try {
         const response = await apiService.addToCart(selectedCart.userId, addItemForm);
         if (response) {
-            alert('Article ajouté au panier avec succès !');
+            alert('Item added to cart successfully!');
             setShowAddItemModal(false);
             fetchAllData();
         }
         } catch (error) {
-        console.error('Erreur lors de l\'ajout au panier:', error);
-        alert('Échec de l\'ajout au panier: ' + error.message);
+        console.error('Error adding to cart:', error);
+        alert('Failed to add to cart: ' + error.message);
         }
     };
 
@@ -761,7 +761,7 @@
 
     const handleUpdateCartItem = async () => {
         if (!editItemForm.quantity || editItemForm.quantity < 1) {
-        alert('La quantité doit être au moins 1');
+        alert('Quantity must be at least 1');
         return;
         }
         
@@ -773,42 +773,42 @@
         );
         
         if (response) {
-            alert('Quantité mise à jour avec succès !');
+            alert('Quantity updated successfully!');
             setShowEditItemModal(false);
             fetchAllData();
         }
         } catch (error) {
-        console.error('Erreur lors de la mise à jour:', error);
-        alert('Échec de la mise à jour: ' + error.message);
+        console.error('Error updating quantity:', error);
+        alert('Failed to update: ' + error.message);
         }
     };
 
     const handleRemoveFromCart = async (cart, itemId) => {
-        if (window.confirm('Êtes-vous sûr de vouloir supprimer cet article du panier ?')) {
+        if (window.confirm('Are you sure you want to remove this item from the cart?')) {
         try {
             const response = await apiService.removeFromCart(cart.userId, itemId);
             if (response) {
-            alert('Article supprimé avec succès !');
+            alert('Item removed successfully!');
             fetchAllData();
             }
         } catch (error) {
-            console.error('Erreur lors de la suppression:', error);
-            alert('Échec de la suppression: ' + error.message);
+            console.error('Error removing item:', error);
+            alert('Failed to remove item: ' + error.message);
         }
         }
     };
 
     const handleClearCart = async (cart) => {
-        if (window.confirm('Êtes-vous sûr de vouloir vider ce panier ? Cette action est irréversible.')) {
+        if (window.confirm('Are you sure you want to clear this cart? This action is irreversible.')) {
         try {
             const response = await apiService.clearCart(cart.userId);
             if (response) {
-            alert('Panier vidé avec succès !');
+            alert('Cart cleared successfully!');
             fetchAllData();
             }
         } catch (error) {
-            console.error('Erreur lors du vidage du panier:', error);
-            alert('Échec du vidage du panier: ' + error.message);
+            console.error('Error clearing cart:', error);
+            alert('Failed to clear cart: ' + error.message);
         }
         }
     };
@@ -818,14 +818,14 @@
         try {
         // Prepare data for export
         const exportData = filteredCarts.map(cart => ({
-            'ID Panier': cart.id,
-            'Utilisateur': cart.userName,
+            'Cart ID': cart.id,
+            'User': cart.userName,
             'Email': cart.userEmail,
-            'Statut': cart.status || 'ACTIVE',
-            'Articles totaux': cart.totalItems || 0,
-            'Montant total': cart.totalAmount || 0,
-            'Créé le': formatDate(cart.createdAt),
-            'Mis à jour le': formatDate(cart.updatedAt)
+            'Status': cart.status || 'ACTIVE',
+            'Total Items': cart.totalItems || 0,
+            'Total Amount': cart.totalAmount || 0,
+            'Created': formatDate(cart.createdAt),
+            'Updated': formatDate(cart.updatedAt)
         }));
 
         // Create worksheet
@@ -833,33 +833,33 @@
         
         // Create workbook
         const wb = XLSX.utils.book_new();
-        XLSX.utils.book_append_sheet(wb, ws, "Paniers");
+        XLSX.utils.book_append_sheet(wb, ws, "Carts");
         
         // Add analytics sheet if available
         if (analytics && analytics.summary) {
             const analyticsData = [
-            ['Statistique', 'Valeur'],
-            ['Total Paniers', analytics.summary.totalCarts],
-            ['Paniers Actifs', analytics.summary.activeCarts],
-            ['Valeur Totale', analytics.summary.totalValue],
-            ['Articles Totaux', analytics.summary.totalItems],
-            ['Valeur Moyenne Panier', analytics.summary.avgCartValue],
-            ['Articles Moyens Panier', analytics.summary.avgItemsPerCart],
-            ['Utilisateurs avec Panier', analytics.summary.usersWithCarts],
-            ['Paniers par Utilisateur', analytics.summary.cartsPerUser]
+            ['Statistic', 'Value'],
+            ['Total Carts', analytics.summary.totalCarts],
+            ['Active Carts', analytics.summary.activeCarts],
+            ['Total Value', analytics.summary.totalValue],
+            ['Total Items', analytics.summary.totalItems],
+            ['Average Cart Value', analytics.summary.avgCartValue],
+            ['Average Items Per Cart', analytics.summary.avgItemsPerCart],
+            ['Users with Carts', analytics.summary.usersWithCarts],
+            ['Carts per User', analytics.summary.cartsPerUser]
             ];
             const analyticsWs = XLSX.utils.aoa_to_sheet(analyticsData);
             XLSX.utils.book_append_sheet(wb, analyticsWs, "Analytics");
         }
 
         // Generate file
-        const fileName = `paniers_${new Date().toISOString().split('T')[0]}.xlsx`;
+        const fileName = `carts_${new Date().toISOString().split('T')[0]}.xlsx`;
         XLSX.writeFile(wb, fileName);
         
-        alert(`Fichier Excel "${fileName}" généré avec succès !`);
+        alert(`Excel file "${fileName}" generated successfully!`);
         } catch (error) {
-        console.error('Erreur lors de l\'export Excel:', error);
-        alert('Erreur lors de l\'export Excel: ' + error.message);
+        console.error('Error exporting to Excel:', error);
+        alert('Error exporting to Excel: ' + error.message);
         }
     };
 
@@ -883,7 +883,7 @@
         return (
         <div className="loading-screen">
             <div className="water-spinner"></div>
-            <p>Chargement des données...</p>
+            <p>Loading data...</p>
         </div>
         );
     }
@@ -893,10 +893,9 @@
     return (
         <div className="manager-cart">
         {/* Header */}
-        <div className="dashboard-header">
+        <div className="dashboard-header" style={{ alignItems: 'center' }}>
             <div className="header-left">
-            <h1>Gestion des Paniers 🛒</h1>
-            <p>Surveillez et gérez tous les paniers d'achat</p>
+            <p style={{ color: '#007EA7', fontSize: '1.125rem', opacity: 0.9, margin: 0 }}>Monitor and manage all shopping carts</p>
             </div>
             <div className="header-actions">
             <button
@@ -904,21 +903,21 @@
                 className="action-btn export-btn"
             >
                 <Plus size={16} />
-                Nouveau Panier
+                New Cart
             </button>
             <button
                 onClick={handleExportExcel}
                 className="action-btn refresh-btn"
             >
                 <FileSpreadsheet size={16} />
-                Exporter Excel
+                Export Excel
             </button>
             <button
                 onClick={fetchAllData}
                 className="action-btn refresh-btn"
             >
                 <RefreshCw size={16} />
-                Actualiser
+                Refresh
             </button>
             </div>
         </div>
@@ -926,60 +925,60 @@
         {/* Analytics Stats */}
         <div className="stats-grid">
             <StatCard
-            title="Paniers Totaux"
+            title="Total Carts"
             value={stats.totalCarts}
             change={analytics?.trends?.dailyGrowth}
             icon={ShoppingCart}
             color="#00A8E8"
             loading={loading}
-            tooltip="Nombre total de paniers"
+            tooltip="Total number of carts"
             />
             
             <StatCard
-            title="Paniers Actifs"
+            title="Active Carts"
             value={stats.activeCarts}
             icon={Activity}
             color="#10B981"
             loading={loading}
-            tooltip="Paniers en cours d'utilisation"
+            tooltip="Carts currently in use"
             />
             
             <StatCard
-            title="Valeur Totale"
+            title="Total Value"
             value={formatCurrency(stats.totalValue)}
             change={analytics?.trends?.valueGrowth}
             icon={DollarSign}
             color="#007EA7"
             loading={loading}
-            tooltip="Valeur totale des paniers"
+            tooltip="Total value of carts"
             />
             
             <StatCard
-            title="Articles Totaux"
+            title="Total Items"
             value={stats.totalItems}
             change={analytics?.trends?.avgItemsGrowth}
             icon={Package}
             color="#F59E0B"
             loading={loading}
-            tooltip="Nombre total d'articles"
+            tooltip="Total number of items"
             />
             
             <StatCard
-            title="Valeur Moyenne"
+            title="Average Value"
             value={formatCurrency(stats.avgCartValue)}
             icon={TrendingUp}
             color="#003459"
             loading={loading}
-            tooltip="Valeur moyenne par panier"
+            tooltip="Average value per cart"
             />
             
             <StatCard
-            title="Utilisateurs"
+            title="Users"
             value={analytics?.summary?.usersWithCarts || 0}
             icon={Users}
             color="#9c27b0"
             loading={analyticsLoading}
-            tooltip="Utilisateurs avec panier"
+            tooltip="Users with carts"
             />
         </div>
 
@@ -990,12 +989,12 @@
                 <div className="chart-header">
                 <h3>
                     <LineChart size={20} />
-                    Activité Quotidienne (7 derniers jours)
+                    Daily Activity (Last 7 Days)
                 </h3>
                 </div>
                 <div className="chart-content">
                 {analyticsLoading ? (
-                    <div className="loading-chart">Chargement du graphique...</div>
+                    <div className="loading-chart">Loading chart...</div>
                 ) : (
                     <DailyActivityChart data={analytics?.dailyActivity || []} />
                 )}
@@ -1006,12 +1005,12 @@
                 <div className="chart-header">
                 <h3>
                     <PieChart size={20} />
-                    Distribution par Statut
+                    Distribution by Status
                 </h3>
                 </div>
                 <div className="chart-content">
                 {analyticsLoading ? (
-                    <div className="loading-chart">Chargement du graphique...</div>
+                    <div className="loading-chart">Loading chart...</div>
                 ) : (
                     <StatusDistributionChart data={analytics?.cartStatusDistribution || []} />
                 )}
@@ -1024,12 +1023,12 @@
                 <div className="chart-header">
                 <h3>
                     <BarChart3 size={20} />
-                    Top 10 Utilisateurs par Valeur
+                    Top 10 Users by Value
                 </h3>
                 </div>
                 <div className="chart-content">
                 {analyticsLoading ? (
-                    <div className="loading-chart">Chargement des données...</div>
+                    <div className="loading-chart">Loading data...</div>
                 ) : (
                     <TopUsersChart data={analytics?.topUsers || []} />
                 )}
@@ -1044,7 +1043,7 @@
             <Search size={20} />
             <input
                 type="text"
-                placeholder="Rechercher par utilisateur, email, ID..."
+                placeholder="Search by user, email, ID..."
                 value={searchTerm}
                 onChange={(e) => setSearchTerm(e.target.value)}
             />
@@ -1055,7 +1054,7 @@
                 value={selectedUserId} 
                 onChange={(e) => setSelectedUserId(e.target.value)}
             >
-                <option value="">Tous les utilisateurs</option>
+                <option value="">All Users</option>
                 {users.map(user => (
                 <option key={user.id} value={user.id}>
                     {user.firstName} {user.lastName}
@@ -1067,21 +1066,21 @@
                 value={selectedStatus} 
                 onChange={(e) => setSelectedStatus(e.target.value)}
             >
-                <option value="">Tous les statuts</option>
-                <option value="ACTIVE">Actif</option>
-                <option value="PENDING">En attente</option>
-                <option value="COMPLETED">Complété</option>
-                <option value="ABANDONED">Abandonné</option>
+                <option value="">All Statuses</option>
+                <option value="ACTIVE">Active</option>
+                <option value="PENDING">Pending</option>
+                <option value="COMPLETED">Completed</option>
+                <option value="ABANDONED">Abandoned</option>
             </select>
             
             <select 
                 value={dateRange} 
                 onChange={(e) => setDateRange(e.target.value)}
             >
-                <option value="all">Toutes les dates</option>
-                <option value="today">Aujourd'hui</option>
-                <option value="week">7 derniers jours</option>
-                <option value="month">30 derniers jours</option>
+                <option value="all">All Dates</option>
+                <option value="today">Today</option>
+                <option value="week">Last 7 Days</option>
+                <option value="month">Last 30 Days</option>
             </select>
             
             <button 
@@ -1093,7 +1092,7 @@
                 }}
                 className="btn btn-outline"
             >
-                <Filter size={18} /> Réinitialiser
+                <Filter size={18} /> Reset
             </button>
             </div>
         </div>
@@ -1101,7 +1100,7 @@
         {/* Carts Table */}
         <div className="data-card">
             <div className="card-header">
-            <h3>Liste des Paniers ({filteredCarts.length})</h3>
+            <h3>Cart List ({filteredCarts.length})</h3>
             <div className="table-summary">
                 <span className="summary-item">
                 <DollarSign size={14} />
@@ -1109,7 +1108,7 @@
                 </span>
                 <span className="summary-item">
                 <Package size={14} />
-                Articles: {stats.totalItems}
+                Items: {stats.totalItems}
                 </span>
             </div>
             </div>
@@ -1118,19 +1117,19 @@
             {filteredCarts.length === 0 ? (
                 <div className="empty-state">
                 <ShoppingCart size={48} />
-                <h3>Aucun panier trouvé</h3>
-                <p>Les paniers correspondant à vos critères apparaîtront ici</p>
+                <h3>No carts found</h3>
+                <p>Carts matching your criteria will appear here</p>
                 </div>
             ) : (
                 <table className="data-table">
                 <thead>
                     <tr>
-                    <th>ID Panier</th>
-                    <th>Utilisateur</th>
-                    <th>Statut</th>
-                    <th>Articles</th>
-                    <th>Montant Total</th>
-                    <th>Créé le</th>
+                    <th>Cart ID</th>
+                    <th>User</th>
+                    <th>Status</th>
+                    <th>Items</th>
+                    <th>Total Amount</th>
+                    <th>Created</th>
                     <th>Actions</th>
                     </tr>
                 </thead>
@@ -1158,7 +1157,7 @@
                         </td>
                         <td>
                         <span className="items-count">
-                            {cart.totalItems || 0} articles
+                            {cart.totalItems || 0} items
                         </span>
                         </td>
                         <td>
@@ -1170,21 +1169,21 @@
                             <button
                             onClick={() => handleViewDetails(cart)}
                             className="action-btn view-btn"
-                            title="Voir détails"
+                            title="View details"
                             >
                             <Eye size={16} />
                             </button>
                             <button
                             onClick={() => handleOpenAddItemModal(cart)}
                             className="action-btn edit-btn"
-                            title="Ajouter article"
+                            title="Add item"
                             >
                             <Plus size={16} />
                             </button>
                             <button
                             onClick={() => handleClearCart(cart)}
                             className="action-btn danger-btn"
-                            title="Vider panier"
+                            title="Clear cart"
                             >
                             <Trash2 size={16} />
                             </button>
@@ -1203,21 +1202,21 @@
             <div className="modal-overlay" onClick={() => setShowCreateCartModal(false)}>
             <div className="modal" onClick={(e) => e.stopPropagation()}>
                 <div className="modal-header">
-                <h2>Créer un Nouveau Panier</h2>
+                <h2>Create New Cart</h2>
                 <button onClick={() => setShowCreateCartModal(false)} className="close-btn">
                     <X size={20} />
                 </button>
                 </div>
                 <div className="modal-body">
                 <div className="form-group">
-                    <label>Sélectionner l'Utilisateur *</label>
+                    <label>Select User *</label>
                     <select 
                     value={createCartForm.userId} 
                     onChange={(e) => setCreateCartForm({...createCartForm, userId: e.target.value})}
                     className={validationErrors.createCart.userId ? 'error' : ''}
                     required
                     >
-                    <option value="">-- Sélectionner un utilisateur --</option>
+                    <option value="">-- Select a user --</option>
                     {availableUsers.map(user => (
                         <option key={user.id} value={user.id}>
                         {user.firstName} {user.lastName} ({user.email})
@@ -1234,14 +1233,14 @@
                     onClick={() => setShowCreateCartModal(false)}
                     className="btn btn-outline"
                 >
-                    Annuler
+                    Cancel
                 </button>
                 <button 
                     onClick={handleCreateCart}
                     className="btn btn-success"
                     disabled={availableUsers.length === 0}
                 >
-                    <Check size={18} /> Créer Panier
+                    <Check size={18} /> Create Cart
                 </button>
                 </div>
             </div>
@@ -1253,7 +1252,7 @@
             <div className="modal-overlay" onClick={() => setShowDetailsModal(false)}>
             <div className="modal large" onClick={(e) => e.stopPropagation()}>
                 <div className="modal-header">
-                <h2>Détails du Panier - #{selectedCart.id}</h2>
+                <h2>Cart Details - #{selectedCart.id}</h2>
                 <button onClick={() => setShowDetailsModal(false)} className="close-btn">
                     <X size={20} />
                 </button>
@@ -1270,7 +1269,7 @@
                         <span className="value">{selectedCart.userEmail}</span>
                     </div>
                     <div className="detail">
-                        <span className="label">Statut:</span>
+                        <span className="label">Status:</span>
                         <span className="value">
                         <span className={`status-badge ${selectedCart.status?.toLowerCase() || 'active'}`}>
                             {selectedCart.status || 'ACTIVE'}
@@ -1278,7 +1277,7 @@
                         </span>
                     </div>
                     <div className="detail">
-                        <span className="label">Articles totaux:</span>
+                        <span className="label">Total Items:</span>
                         <span className="value">{selectedCart.totalItems || 0}</span>
                     </div>
                     </div>
@@ -1287,13 +1286,13 @@
                 <div className="cart-items">
                     <h3>
                     <Package size={20} />
-                    Articles dans le Panier
+                    Items in Cart
                     </h3>
                     
                     {!selectedCart.cartItems || selectedCart.cartItems.length === 0 ? (
                     <div className="empty-state">
                         <ShoppingCart size={48} />
-                        <p>Le panier est vide</p>
+                        <p>Cart is empty</p>
                     </div>
                     ) : (
                     <div className="items-list">
@@ -1321,7 +1320,7 @@
                             </div>
                             <div className="item-quantity">
                             <span className="quantity">{item.quantity}</span>
-                            <span className="unit">unité(s)</span>
+                            <span className="unit">unit(s)</span>
                             </div>
                             <div className="item-price">
                             <div className="unit-price">{formatCurrency(item.unitPrice)}</div>
@@ -1331,14 +1330,14 @@
                             <button 
                                 onClick={() => handleOpenEditItemModal(selectedCart, item)}
                                 className="btn-icon"
-                                title="Modifier quantité"
+                                title="Edit quantity"
                             >
                                 <Edit size={16} />
                             </button>
                             <button 
                                 onClick={() => handleRemoveFromCart(selectedCart, item.id)}
                                 className="btn-icon danger"
-                                title="Supprimer"
+                                title="Remove"
                             >
                                 <Trash2 size={16} />
                             </button>
@@ -1354,7 +1353,7 @@
                     onClick={() => setShowDetailsModal(false)}
                     className="btn btn-outline"
                 >
-                    Fermer
+                    Close
                 </button>
                 <button 
                     onClick={() => {
@@ -1363,13 +1362,13 @@
                     }}
                     className="btn btn-primary"
                 >
-                    <Plus size={18} /> Ajouter Article
+                    <Plus size={18} /> Add Item
                 </button>
                 <button 
                     onClick={() => handleClearCart(selectedCart)}
                     className="btn btn-danger"
                 >
-                    <Trash2 size={18} /> Vider Panier
+                    <Trash2 size={18} /> Clear Cart
                 </button>
                 </div>
             </div>
@@ -1381,7 +1380,7 @@
             <div className="modal-overlay" onClick={() => setShowAddItemModal(false)}>
             <div className="modal" onClick={(e) => e.stopPropagation()}>
                 <div className="modal-header">
-                <h2>Ajouter un Article</h2>
+                <h2>Add Item</h2>
                 <button onClick={() => setShowAddItemModal(false)} className="close-btn">
                     <X size={20} />
                 </button>
@@ -1390,19 +1389,19 @@
                 <div className="alert info">
                     <AlertCircle size={20} />
                     <div>
-                    <strong>Panier de:</strong> {selectedCart.userName}
+                    <strong>Cart for:</strong> {selectedCart.userName}
                     </div>
                 </div>
 
                 <div className="form-group">
-                    <label>Sélectionner Produit *</label>
+                    <label>Select Product *</label>
                     <select 
                     value={addItemForm.productId} 
                     onChange={(e) => setAddItemForm({...addItemForm, productId: e.target.value})}
                     className={validationErrors.addItem.productId ? 'error' : ''}
                     required
                     >
-                    <option value="">-- Sélectionner un produit --</option>
+                    <option value="">-- Select a product --</option>
                     {products.map(product => (
                         <option key={product.id} value={product.id}>
                         {product.name} - {formatCurrency(product.price)}
@@ -1415,7 +1414,7 @@
                 </div>
 
                 <div className="form-group">
-                    <label>Quantité *</label>
+                    <label>Quantity *</label>
                     <input
                     type="number"
                     min="1"
@@ -1435,13 +1434,13 @@
                     onClick={() => setShowAddItemModal(false)}
                     className="btn btn-outline"
                 >
-                    Annuler
+                    Cancel
                 </button>
                 <button 
                     onClick={handleAddToCart}
                     className="btn btn-success"
                 >
-                    <Check size={18} /> Ajouter
+                    <Check size={18} /> Add
                 </button>
                 </div>
             </div>
@@ -1453,14 +1452,14 @@
             <div className="modal-overlay" onClick={() => setShowEditItemModal(false)}>
             <div className="modal small" onClick={(e) => e.stopPropagation()}>
                 <div className="modal-header">
-                <h2>Modifier la Quantité</h2>
+                <h2>Edit Quantity</h2>
                 <button onClick={() => setShowEditItemModal(false)} className="close-btn">
                     <X size={20} />
                 </button>
                 </div>
                 <div className="modal-body">
                 <div className="form-group">
-                    <label>Quantité</label>
+                    <label>Quantity</label>
                     <input
                     type="number"
                     min="1"
@@ -1476,13 +1475,13 @@
                     onClick={() => setShowEditItemModal(false)}
                     className="btn btn-outline"
                 >
-                    Annuler
+                    Cancel
                 </button>
                 <button 
                     onClick={handleUpdateCartItem}
                     className="btn btn-success"
                 >
-                    <Check size={18} /> Mettre à jour
+                    <Check size={18} /> Update
                 </button>
                 </div>
             </div>
@@ -2548,7 +2547,7 @@
     // ============= MAIN EXPORT WITH MANAGER LAYOUT =============
     const ManagerCartPage = () => {
     return (
-        <ManagerLayout>
+        <ManagerLayout activePage="carts">
         <ManagerCart />
         </ManagerLayout>
     );

@@ -923,7 +923,7 @@ export default function DashboardApp() {
         }
 
         .current-page {
-          font-size: 1.75rem;
+          font-size: 1.25rem;
           font-weight: 700;
           background: linear-gradient(135deg, #00A8E8 0%, #003459 100%);
           -webkit-background-clip: text;

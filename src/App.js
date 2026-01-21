@@ -18,6 +18,11 @@ import CustomerPayment from './pages/Customers/CustomerPayment';
 import ManagerDashboard from './pages/Manager/ManagerDashboard';
 import ManagerOrder from './pages/Manager/ManagerOrder';
 import ManagerCartPage from './pages/Manager/ManagerCart';
+import ManagerUsers, { ManagerActiveUsers } from './pages/Manager/ManagerUsers';
+import ManagerDelivery from './pages/Manager/ManagerDelivery';
+import ManagerInventory from './pages/Manager/ManagerInventory';
+import ManagerSalesAnalytics from './pages/Manager/ManagerSalesAnalytics';
+import ManagerProducts from './pages/Manager/ManagerProduct';
 import PrivateRoute from './components/PrivateRoute';
 import Home from './pages/Home';
 
@@ -124,6 +129,66 @@ function App() {
             } 
           />
           
+          {/* Manager Users */}
+          <Route 
+            path="/manager/users" 
+            element={
+              <PrivateRoute requiredRole="MANAGER">
+                <ManagerUsers />
+              </PrivateRoute>
+            } 
+          />
+          
+          {/* Manager Active Users */}
+          <Route 
+            path="/manager/active-users" 
+            element={
+              <PrivateRoute requiredRole="MANAGER">
+                <ManagerActiveUsers />
+              </PrivateRoute>
+            } 
+          />
+          
+          {/* Manager Deliveries - Delivery management with tracking */}
+          <Route 
+            path="/manager/deliveries" 
+            element={
+              <PrivateRoute requiredRole="MANAGER">
+                <ManagerDelivery />
+              </PrivateRoute>
+            } 
+          />
+          
+          {/* Manager Inventory - Inventory movement management */}
+          <Route 
+            path="/manager/inventory" 
+            element={
+              <PrivateRoute requiredRole="MANAGER">
+                <ManagerInventory />
+              </PrivateRoute>
+            } 
+          />
+          
+          {/* Manager Products - Products management */}
+          <Route 
+            path="/manager/products" 
+            element={
+              <PrivateRoute requiredRole="MANAGER">
+                <ManagerProducts />
+              </PrivateRoute>
+            } 
+          />
+          
+          {/* Manager Sales Analytics - Sales analytics and reporting */}
+          <Route 
+            path="/manager/sales-analytics" 
+            element={
+              <PrivateRoute requiredRole="MANAGER">
+                <ManagerSalesAnalytics />
+              </PrivateRoute>
+            } 
+          />
+          
           {/* Alternative manager orders route */}
           <Route 
             path="/manager/orders-manage" 
@@ -150,16 +215,6 @@ function App() {
             element={
               <PrivateRoute requiredRole="MANAGER">
                 <OrderItemsManagement />
-              </PrivateRoute>
-            } 
-          />
-          
-          {/* Manager Analytics */}
-          <Route 
-            path="/manager/analytics" 
-            element={
-              <PrivateRoute requiredRole="MANAGER">
-                <SalesAnalytics />
               </PrivateRoute>
             } 
           />
